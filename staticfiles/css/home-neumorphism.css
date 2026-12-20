@@ -1,0 +1,149 @@
+/* Home page only — soft neumorphism with translucent navigation. */
+.neo-home {
+  --neo-bg: #f7faff;
+  --neo-surface: #fff;
+  --neo-ink: #253952;
+  --neo-muted: #74869b;
+  --neo-blue: #327bd1;
+  --neo-dark: rgba(145, 165, 190, .27);
+  --neo-light: rgba(255, 255, 255, .96);
+  --neo-raised: 8px 8px 20px var(--neo-dark), -8px -8px 20px var(--neo-light);
+  --neo-pressed: inset 4px 4px 9px var(--neo-dark), inset -4px -4px 9px var(--neo-light);
+  --neo-glass: rgba(255,255,255,.82);
+  background: var(--neo-bg);
+  color: var(--neo-ink);
+  background-image: radial-gradient(ellipse at 50% -15%, rgba(211,229,255,.6), transparent 45%);
+}
+html[data-theme=dark] .neo-home {
+  --neo-bg: #111c2d; --neo-surface: #1b2a3c; --neo-ink: #e4eef9; --neo-muted: #afc0d1;
+  --neo-blue: #88beff; --neo-dark: rgba(5,10,19,.48); --neo-light: rgba(70,92,119,.26);
+  --neo-glass: rgba(24,39,57,.88);
+  background-image: radial-gradient(ellipse at 50% -15%, rgba(52,82,126,.35), transparent 45%);
+}
+.neo-home .wrap { width: min(1180px, calc(100% - 48px)); }
+.neo-home .topbar {
+  height: 76px; margin-top: 22px; padding: 0 22px; gap: 22px;
+  border: 1px solid rgba(255,255,255,.72); border-radius: 23px;
+  background: var(--neo-glass); box-shadow: var(--neo-raised);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+}
+.neo-home .brand { color: var(--neo-blue); font-size: 22px; letter-spacing: -.5px; }
+.neo-home .brand-mark {
+  width: 38px; height: 38px; border: 0; border-radius: 13px;
+  color: #fff; background: linear-gradient(145deg,#67a7ed,#327bd1);
+  box-shadow: 4px 4px 10px rgba(66,116,183,.22), -3px -3px 9px #fff;
+}
+.neo-home .nav { gap: 12px; }
+.neo-home .nav a, .neo-home .nav a:first-child {
+  padding: 9px 17px; border-radius: 13px; color: var(--neo-ink);
+  background: var(--neo-surface);
+  box-shadow: 4px 4px 8px var(--neo-dark), -4px -4px 8px var(--neo-light);
+  transition: box-shadow .2s ease, color .2s ease, background .2s ease;
+}
+.neo-home .nav a:hover, .neo-home .nav a:first-child:hover, .neo-home .nav a:active {
+  color: var(--neo-blue); background: var(--neo-surface);
+  box-shadow: inset 4px 4px 8px var(--neo-dark), inset -4px -4px 8px var(--neo-light);
+}
+.neo-home .header-actions { gap: 9px; }
+.neo-home .header-actions .icon-button {
+  width: 39px; height: 39px; border: 0; border-radius: 13px;
+  color: var(--neo-ink); background: var(--neo-surface); box-shadow: 4px 4px 10px var(--neo-dark), -4px -4px 10px var(--neo-light);
+}
+.neo-home .header-actions .icon-button:hover { color: var(--neo-blue); box-shadow: var(--neo-pressed); }
+.neo-home .profile { color: var(--neo-ink); }
+.neo-home .avatar { background: linear-gradient(145deg,#8495e9,#675bd0); }
+.neo-home .intro {
+  position: relative; overflow: hidden; margin-top: 38px; padding: 48px 30px 50px;
+  border: 1px solid rgba(255,255,255,.8); border-radius: 30px;
+  background: var(--neo-surface); box-shadow: 12px 12px 28px var(--neo-dark), -12px -12px 28px var(--neo-light);
+}
+.neo-home .intro > :not(.intro-ornament) { position: relative; z-index: 1; }
+.neo-home .intro-badge {
+  padding: 7px 14px; color: #3a82cb; background: var(--neo-bg); border: 0;
+  box-shadow: inset 3px 3px 7px var(--neo-dark), inset -3px -3px 7px var(--neo-light);
+  font-size: 11px; font-weight: 700;
+}
+.neo-home .intro h1 { margin: 15px 0 3px; color: var(--neo-ink); font-size: clamp(25px, 3vw, 34px); font-weight: 900; }
+.neo-home .intro h1 span { color: var(--neo-blue); }
+.neo-home .intro-lead { color: var(--neo-ink); font-size: 15px; }
+.neo-home .intro-desc { color: var(--neo-muted); font-size: 12px; line-height: 2.2; }
+.neo-home .intro-ornament { position: absolute; border-radius: 50%; pointer-events: none; }
+.neo-home .intro-ornament-one { width: 260px; height: 260px; top: -150px; right: -80px; background: radial-gradient(circle,rgba(191,220,255,.35),rgba(191,220,255,0) 70%); }
+.neo-home .intro-ornament-two { width: 220px; height: 220px; left: -75px; bottom: -125px; background: radial-gradient(circle,rgba(203,190,255,.24),rgba(203,190,255,0) 70%); }
+.neo-home .section { margin-top: 58px; scroll-margin-top: 25px; }
+.neo-home .section-heading { align-items: center; margin-bottom: 23px; }
+.neo-home .section-heading > div { position: relative; padding-right: 17px; }
+.neo-home .section-heading > div::before { content:''; position:absolute; right:0; top:5px; bottom:5px; width:4px; border-radius:5px; background:linear-gradient(#56a7ed,#736cdc); }
+.neo-home .section-heading h2 { color: var(--neo-ink); font-size: 22px; margin: 2px 0; }
+.neo-home .eyebrow { color: var(--neo-blue); font-weight: 700; font-size: 10px; }
+.neo-home .section-number { color: var(--neo-muted); background: var(--neo-bg); border-radius: 11px; padding: 5px 12px; box-shadow: var(--neo-pressed); }
+.neo-home .service-access-note { color: var(--neo-muted); }
+.neo-home .services-grid { gap: 26px; }
+.neo-home .service-card {
+  min-width: 0; display: flex; flex-direction: column; border-radius: 24px;
+  border: 1px solid rgba(255,255,255,.75); background: var(--neo-surface);
+  box-shadow: var(--neo-raised); transition: transform .22s ease, box-shadow .22s ease;
+}
+.neo-home .service-card:hover { transform: translateY(-4px); box-shadow: 12px 12px 25px var(--neo-dark), -10px -10px 23px var(--neo-light); }
+.neo-home .service-card:active { transform: translateY(0); box-shadow: var(--neo-pressed); }
+.neo-home .service-art { height: 164px; margin: 11px 11px 0; border-radius: 17px; background: #edf5fc; }
+.neo-home .service-art img { width: 100%; height: 100%; object-fit: cover; }
+.neo-home .service-body { flex: 1; min-height: 180px; padding: 18px 21px 21px; }
+.neo-home .service-body h3 { color: var(--neo-ink); font-size: 16px; margin: 0 0 8px; }
+.neo-home .service-body p { color: var(--neo-muted); line-height: 2; font-size: 11px; }
+.neo-home .card-actions { justify-content: flex-start; margin-top: auto; padding-top: 12px; flex-wrap: wrap; }
+.neo-home .entry-link, .neo-home .secondary-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  color: #2873c8; background: var(--neo-bg); border: 0; border-radius: 11px;
+  padding: 8px 13px; font-weight: 700; box-shadow: 4px 4px 9px var(--neo-dark), -4px -4px 9px var(--neo-light);
+  transition: box-shadow .2s, color .2s;
+}
+.neo-home .entry-link:hover, .neo-home .secondary-link:hover, .neo-home .entry-link:active { color: var(--neo-blue); box-shadow: var(--neo-pressed); }
+.neo-home .entry-link svg, .neo-home .secondary-link svg { width: 14px; height: 14px; }
+.neo-home .special-notice, .neo-home .special-access-note { color: var(--neo-muted); }
+.neo-home .special-section .section-heading > div::before { background: linear-gradient(#ae94ee,#796de0); }
+.neo-home .home-reminders {
+  border: 1px solid rgba(255,255,255,.75); border-radius: 26px; background: var(--neo-surface);
+  box-shadow: var(--neo-raised); padding: 25px; scroll-margin-top: 24px;
+}
+.neo-home .reminder-heading h2, .neo-home .reminder-category h3 { color: var(--neo-ink); }
+.neo-home .reminder-category { background: var(--neo-bg); border: 1px solid rgba(255,255,255,.75); border-radius: 20px; box-shadow: 5px 5px 13px var(--neo-dark),-5px -5px 13px var(--neo-light); }
+.neo-home .reminder-category-items { max-height: min(420px,55vh); overflow-y:auto; }
+.neo-home .reminder-category .reminder-item { border: 1px solid rgba(255,255,255,.65); border-radius: 14px; background: var(--neo-surface); box-shadow: 3px 3px 7px var(--neo-dark), -3px -3px 7px var(--neo-light); }
+.neo-home .reminder-explainer, .neo-home .reminder-category>p, .neo-home .reminder-copy span { color: var(--neo-muted); }
+.neo-home .footer { margin-top: 80px; border: 1px solid rgba(255,255,255,.75); border-radius: 26px; background: var(--neo-surface); box-shadow: var(--neo-raised); }
+.neo-home .footer h3 { color: var(--neo-ink); }
+.neo-home .footer a:hover { color: var(--neo-blue); }
+.neo-home :is(a,button,select,input):focus-visible { outline: 3px solid #4388d5; outline-offset: 3px; }
+html[data-theme=dark] .neo-home :is(.topbar,.intro,.service-card,.home-reminders,.reminder-category,.reminder-category .reminder-item,.footer) { border-color: rgba(182,205,230,.09); }
+html[data-theme=dark] .neo-home .brand-mark { box-shadow: 4px 4px 10px rgba(0,0,0,.25), -3px -3px 9px rgba(100,130,166,.15); }
+html[data-theme=dark] .neo-home .entry-link, html[data-theme=dark] .neo-home .secondary-link { color: #a9ceff; }
+@media (max-width: 992px) {
+  .neo-home { padding-bottom: calc(120px + env(safe-area-inset-bottom,0px)); }
+  .neo-home .topbar { height: 68px; }
+  .neo-home .center-nav, .neo-home .mobile-menu { display: none !important; }
+  .neo-home .header-actions { margin-right: auto; }
+  .neo-home .toast { bottom: calc(105px + env(safe-area-inset-bottom,0px)); }
+}
+@media (max-width: 768px) {
+  .neo-home .wrap { width: min(100% - 30px, 1180px); }
+  .neo-home .intro { margin-top: 25px; padding: 38px 20px; }
+  .neo-home .section { margin-top: 45px; }
+  .neo-home .services-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+  .neo-home .home-reminders { padding: 19px 16px; }
+  .neo-home .footer { margin-top: 60px; }
+}
+@media (max-width: 480px) {
+  .neo-home .topbar { padding-inline: 13px; gap: 8px; }
+  .neo-home .brand { font-size: 19px; gap: 7px; }
+  .neo-home .brand-mark { width: 34px; height: 34px; }
+  .neo-home .header-actions { gap: 6px; }
+  .neo-home .profile > span:last-child { display: none; }
+  .neo-home .intro { border-radius: 24px; padding: 34px 18px; }
+  .neo-home .intro h1 { font-size: 24px; }
+  .neo-home .intro-desc { font-size: 11px; }
+  .neo-home .services-grid { grid-template-columns: 1fr; gap: 18px; }
+  .neo-home .service-art { height: 175px; }
+  .neo-home .service-body { min-height: 155px; }
+}
+@media (prefers-reduced-motion: reduce) { .neo-home *, .neo-home *::before, .neo-home *::after { transition-duration:.01ms !important; scroll-behavior:auto !important; } }

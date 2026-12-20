@@ -1,0 +1,28 @@
+/* IRANYekan may be supplied by the site owner; Vazir is the bundled fallback. */
+body.auth-redesign { font-family:IRANYekan,Vazir,sans-serif; }
+.auth-redesign * { font-family:IRANYekan,Vazir,sans-serif; }
+.auth-redesign > .topbar,.auth-redesign > .footer { display:none; }
+.auth-redesign > main.wrap { width:100%; max-width:1400px; margin:0 auto; }
+.auth-redesign :is(.login-hero,.signup-hero) { min-width:0; }
+.auth-redesign :is(.login-form-container,.signup-form-container) { min-width:0; }
+.auth-redesign :is(.login-form,.signup-form) { gap:16px; }
+.auth-redesign :is(.login-form-container,.signup-form-container) .form-header { margin-bottom:26px; }
+.auth-redesign .form-input { width:100%; min-width:0; }
+.auth-redesign .password-input-container .form-input { padding-left:48px; }
+.auth-redesign :is(.auth-notice,.form-error-message) { border-radius:12px; padding:11px 14px; margin-bottom:16px; line-height:1.9; font-size:.85rem; }
+.auth-redesign .auth-notice { color:var(--text); border:1px solid var(--border-color); background:var(--background); }
+.auth-redesign .auth-hint { display:block; color:var(--text-light); font-size:.77rem; line-height:1.8; }
+.auth-redesign .auth-center { text-align:center; }
+.auth-redesign .auth-disabled { color:var(--text-light); text-decoration:underline; cursor:not-allowed; }
+.auth-redesign :is(input,button):disabled { cursor:not-allowed; opacity:.58; }
+.auth-redesign .form-options { gap:10px; flex-wrap:wrap; }
+.auth-redesign .signup-link,.auth-redesign .login-link { margin-top:0; }
+.auth-redesign .otp-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:9px; margin-top:20px; text-align:center; }
+.auth-redesign .otp-actions small { flex-basis:100%; }
+.auth-redesign .otp-container[hidden],.auth-redesign .otp-fallback[hidden] { display:none; }
+.auth-redesign .otp-container { direction:ltr; gap:clamp(5px,1.2vw,12px); }
+.auth-redesign .otp-input { width:min(55px,13%); min-width:0; padding:12px 0; }
+.auth-redesign .back-button { color:var(--primary-dark); font-size:26px; text-decoration:none; }
+.auth-redesign :is(a,button,input):focus-visible { outline:3px solid #4388d5; outline-offset:3px; }
+@media(max-width:992px) { body.auth-redesign.has-bottom-nav { padding-bottom:calc(120px + env(safe-area-inset-bottom,0px)); } }
+@media(max-width:480px) { .auth-redesign :is(.login-form-container,.signup-form-container) { padding-inline:20px; } .auth-redesign .form-options { align-items:flex-start; } }

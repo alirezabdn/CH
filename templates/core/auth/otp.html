@@ -1,0 +1,10 @@
+{% load static persian %}<div class="login-page"><section class="login-hero">
+<div class="login-form-container"><div class="form-header"><h1 class="form-title">تأیید کد یکبار مصرف</h1><p class="form-subtitle">کد تأیید شماره موبایل <strong dir="ltr">{{ phone|fa }}</strong> را وارد کنید.</p></div>
+{% include 'core/auth/messages.html' %}
+<form class="login-form" method="post" data-otp-form>{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+<div class="form-group"><label for="code" class="form-label">کد تأیید ۶ رقمی</label><input type="text" id="code" name="code" class="form-input otp-fallback" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="کد شش‌رقمی" aria-describedby="otp-hint" required autofocus>
+<div class="otp-container" dir="ltr" data-otp-boxes hidden aria-label="کد تأیید شش رقمی"></div><small id="otp-hint" class="auth-hint">کد تا ۳ دقیقه معتبر است و فقط یک‌بار قابل استفاده است.</small></div>
+<button type="submit" class="form-button primary" name="action" value="verify"><span aria-hidden="true">✓</span> تأیید کد</button></form>
+<div class="signup-link otp-actions"><p>کد را دریافت نکردید؟</p><form method="post" data-resend-form>{% csrf_token %}<input type="hidden" name="next" value="{{ next }}"><button type="submit" class="resend-code" name="action" value="resend" data-resend-button>ارسال مجدد</button></form><form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}"><button class="resend-code" name="action" value="change">تغییر شماره موبایل</button></form><small class="auth-hint">درخواست مجدد پس از ۱ دقیقه امکان‌پذیر است.</small></div></div>
+<div class="login-image-container"><img src="{% static 'images/auth/otp.png' %}" alt="تأیید هویت" class="login-image"><div class="login-image-overlay"></div><a href="{% url 'home' %}" class="back-button" aria-label="بازگشت به خانه">←</a></div>
+</section></div>

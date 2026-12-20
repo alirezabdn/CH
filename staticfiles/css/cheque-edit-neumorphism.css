@@ -1,0 +1,63 @@
+/* Cheque editing only: preserve the existing colors; adjust shape, spacing and depth. */
+.neo-cheque-edit { --edit-inset:inset 3px 3px 8px rgba(56,91,128,.11), inset -2px -2px 6px rgba(56,91,128,.11); }
+html[data-theme=dark] .neo-cheque-edit { --edit-inset:inset 3px 3px 8px rgba(0,0,0,.2), inset -2px -2px 6px rgba(0,0,0,.2); }
+.neo-cheque-edit .topbar { border-radius:23px; box-shadow:var(--shadow); }
+.neo-cheque-edit { --center-nav-dark:rgba(145,165,190,.27); --center-nav-light:rgba(255,255,255,.96); }
+html[data-theme=dark] .neo-cheque-edit { --center-nav-dark:rgba(5,10,19,.48); --center-nav-light:rgba(70,92,119,.26); }
+.neo-cheque-edit .center-nav { gap:12px; }
+.neo-cheque-edit .center-nav a { padding:9px 17px; border-radius:13px; box-shadow:4px 4px 8px var(--center-nav-dark), -4px -4px 8px var(--center-nav-light); transition:box-shadow .2s; }
+.neo-cheque-edit .center-nav a:hover,.neo-cheque-edit .center-nav a:active { box-shadow:inset 4px 4px 8px var(--center-nav-dark), inset -4px -4px 8px var(--center-nav-light); }
+.neo-cheque-edit .header-actions .icon-button { border-radius:12px; box-shadow:var(--shadow); }
+.neo-cheque-edit .intro { border-radius:25px; box-shadow:var(--shadow); padding:28px 25px; }
+.neo-cheque-edit .cheques-section { min-width:0; margin-top:40px; }
+.neo-cheque-edit .cheques-heading { gap:15px; margin-bottom:18px; }
+.neo-cheque-edit .cheques-buttons { gap:10px; flex-wrap:wrap; }
+.neo-cheque-edit .cheques-buttons :is(.entry-link,.filter-toggle) { min-height:42px; display:inline-flex; align-items:center; justify-content:center; padding:8px 15px; border-radius:12px; box-shadow:var(--shadow); transition:box-shadow .2s; }
+.neo-cheque-edit .cheques-buttons :is(.entry-link,.filter-toggle):hover { box-shadow:var(--edit-inset); }
+.neo-cheque-edit .filter-panel { padding:20px; gap:15px; border-radius:20px; box-shadow:var(--shadow); }
+.neo-cheque-edit .filter-panel :is(input,select) { min-width:0; min-height:43px; padding:9px 12px; border-radius:12px; box-shadow:var(--edit-inset); }
+.neo-cheque-edit .filter-actions { flex-wrap:wrap; gap:12px; }
+.neo-cheque-edit .filter-actions .wizard-next { min-height:43px; border-radius:12px; box-shadow:var(--shadow); }
+.neo-cheque-edit .filter-actions .wizard-next:hover { box-shadow:var(--edit-inset); }
+.neo-cheque-edit .table-shell { border-radius:19px; box-shadow:var(--shadow); }
+.neo-cheque-edit .table-scroll { overscroll-behavior-x:contain; }
+.neo-cheque-edit .cheque-table th { padding:15px 13px; }
+.neo-cheque-edit .cheque-table td { padding:15px 13px; }
+.neo-cheque-edit .edit-pencil { width:36px; height:36px; place-items:center; border-radius:11px; box-shadow:var(--shadow); }
+.neo-cheque-edit .edit-pencil:hover { box-shadow:var(--edit-inset); }
+.neo-cheque-edit .pagination { gap:12px; flex-wrap:wrap; }
+.neo-cheque-edit .pagination a { display:inline-flex; align-items:center; min-height:40px; padding:7px 13px; border-radius:11px; box-shadow:var(--shadow); }
+.neo-cheque-edit .pagination a:hover { box-shadow:var(--edit-inset); }
+.neo-cheque-edit .modal-overlay { z-index:1100; }
+.neo-cheque-edit .edit-modal { border-radius:22px; padding:26px 30px; }
+.neo-cheque-edit .modal-heading { gap:15px; padding-bottom:15px; }
+.neo-cheque-edit .modal-close { display:inline-grid; place-items:center; flex:none; width:38px; height:38px; border-radius:12px; box-shadow:var(--shadow); }
+.neo-cheque-edit .modal-close:hover { box-shadow:var(--edit-inset); }
+.neo-cheque-edit .modal-subtitle { line-height:2.1; }
+.neo-cheque-edit .edit-grid { gap:16px; }
+.neo-cheque-edit .edit-field { min-width:0; }
+.neo-cheque-edit .edit-field :is(input,select,textarea) { min-width:0; min-height:43px; border-radius:11px; box-shadow:var(--edit-inset); }
+.neo-cheque-edit .edit-date { gap:7px; }
+.neo-cheque-edit .modal-note { border-radius:12px; padding:10px 13px; line-height:2; }
+.neo-cheque-edit .modal-actions { flex-wrap:wrap; gap:12px; margin-top:20px; }
+.neo-cheque-edit .modal-actions :is(.save-edit,.cancel-edit) { min-height:43px; display:inline-flex; align-items:center; justify-content:center; border-radius:12px; box-shadow:var(--shadow); }
+.neo-cheque-edit .modal-actions :is(.save-edit,.cancel-edit):hover { box-shadow:var(--edit-inset); }
+.neo-cheque-edit .footer { border-radius:23px; box-shadow:var(--shadow); }
+.neo-cheque-edit :is(.center-nav a,.cheques-buttons a,.filter-toggle,.filter-panel input,.filter-panel select,.filter-panel button,.edit-pencil,.pagination a,.modal-close,.edit-field input,.edit-field select,.edit-field textarea,.modal-actions button,.modal-actions a):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:768px) {
+ .neo-cheque-edit .filter-panel { padding:16px; gap:12px; }
+ .neo-cheque-edit .edit-modal { padding:22px; }
+}
+@media(max-width:480px) {
+ .neo-cheque-edit .intro { padding:22px 18px; }
+ .neo-cheque-edit .cheques-heading { flex-wrap:wrap; }
+ .neo-cheque-edit .cheques-buttons { width:100%; }
+ .neo-cheque-edit .cheques-buttons :is(.entry-link,.filter-toggle) { flex:1 1 auto; }
+ .neo-cheque-edit .filter-panel { grid-template-columns:minmax(0,1fr); }
+ .neo-cheque-edit .filter-panel label:first-child { grid-column:auto; }
+ .neo-cheque-edit .modal-overlay { padding:10px; }
+ .neo-cheque-edit .edit-modal { width:100%; padding:19px 17px; max-height:calc(100dvh - 20px); }
+ .neo-cheque-edit .edit-grid { gap:13px; }
+ .neo-cheque-edit .modal-actions :is(.save-edit,.cancel-edit) { flex:1 1 110px; }
+}
+@media(prefers-reduced-motion:reduce) { .neo-cheque-edit :is(.center-nav a,.cheques-buttons a,.filter-toggle) { transition:none; } }
