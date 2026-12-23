@@ -1,0 +1,28 @@
+.otp-container {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.otp-input {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    width: 55px;
+    padding: 14px 0;
+}
+
+.resend-code {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-family: 'IRANYekan', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.resend-code:disabled {
+    color: var(--text-light);
+    cursor: not-allowed;
+}

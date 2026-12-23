@@ -1,0 +1,13 @@
+{% load static %}<div class="signup-page"><section class="signup-hero">
+<div class="signup-form-container"><div class="form-header"><h1 class="form-title">ایجاد حساب کاربری</h1><p class="form-subtitle">اطلاعات خود را برای ثبت‌نام وارد کنید</p></div>
+{% include 'core/auth/messages.html' %}
+<form class="signup-form" method="post" data-auth-phone-form>{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+<div class="form-group"><label for="phone" class="form-label">شماره تلفن</label><input type="tel" id="phone" name="phone" class="form-input" inputmode="numeric" autocomplete="tel-national" maxlength="20" placeholder="مثال:09123456789" value="{{ request.POST.phone|default:'' }}" required></div>
+<div class="form-group signup-password-field"><label for="signup-password" class="form-label">رمز عبور</label><input type="password" id="signup-password" class="form-input" placeholder="حداقل ۸ کاراکتر" disabled aria-describedby="signup-password-help"></div>
+<div class="form-group signup-password-field"><label for="confirm-password" class="form-label">تکرار رمز عبور</label><input type="password" id="confirm-password" class="form-input" placeholder="رمز عبور خود را مجدداً وارد کنید" disabled></div><small id="signup-password-help" class="auth-hint">ثبت‌نام با رمز عبور هنوز فعال نیست؛ حساب پس از تأیید شماره موبایل ساخته می‌شود.</small>
+<div class="checkbox-group"><input type="checkbox" id="terms" class="checkbox-input" disabled><label for="terms" class="checkbox-label">با <span class="auth-disabled">شرایط و قوانین</span> سامانه راس‌چک موافقم و حریم خصوصی را مطالعه کرده‌ام.</label></div><small class="auth-hint">بخش شرایط و حریم خصوصی هنوز آماده نشده است.</small>
+<button type="submit" class="form-button primary" name="action" value="send"><span aria-hidden="true">♙</span> ایجاد حساب کاربری</button><p class="auth-hint auth-center">در مرحله بعد شماره موبایل خود را با کد تأیید می‌کنید.</p>
+<div class="divider"><span class="divider-text">یا ثبت‌نام با</span></div><button type="button" class="form-button google" disabled><span aria-hidden="true">◎</span> ادامه با Google</button><small class="auth-hint auth-center">ثبت‌نام با Google هنوز فعال نیست.</small>
+<div class="login-link"><p>قبلاً حساب کاربری دارید؟ <a href="{% url 'login' %}?next={{ next|urlencode }}">ورود به حساب</a></p></div></form></div>
+<div class="signup-image-container"><img src="{% static 'images/auth/signup.png' %}" alt="تصویر مدیریت چک بانکی و امور مالی" class="signup-image"><div class="signup-image-overlay"></div><div class="signup-image-content"><a href="{% url 'home' %}" class="back-button" aria-label="بازگشت به خانه">←</a></div></div>
+</section></div>

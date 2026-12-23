@@ -1,0 +1,47 @@
+/* Cheque book only: keep the existing colors, data and table scrolling behavior. */
+.neo-dashboard {
+ --dashboard-shadow-dark:rgba(145,165,190,.27); --dashboard-shadow-light:rgba(255,255,255,.96);
+ --dashboard-inset:inset 4px 4px 8px var(--dashboard-shadow-dark),inset -4px -4px 8px var(--dashboard-shadow-light);
+ --dashboard-raised:4px 4px 8px var(--dashboard-shadow-dark),-4px -4px 8px var(--dashboard-shadow-light);
+}
+html[data-theme=dark] .neo-dashboard { --dashboard-shadow-dark:rgba(5,10,19,.48); --dashboard-shadow-light:rgba(70,92,119,.26); }
+.neo-dashboard .topbar { border-radius:23px; box-shadow:var(--shadow); }
+.neo-dashboard .center-nav { gap:12px; }
+.neo-dashboard .center-nav a { padding:9px 17px; border-radius:13px; box-shadow:var(--dashboard-raised); transition:box-shadow .2s; }
+.neo-dashboard .center-nav a:hover,.neo-dashboard .center-nav a:active { box-shadow:var(--dashboard-inset); }
+.neo-dashboard .header-actions .icon-button { border-radius:12px; box-shadow:var(--shadow); }
+.neo-dashboard .intro { padding:28px 25px; border-radius:25px; box-shadow:var(--shadow); }
+.neo-dashboard .dashboard-section { min-width:0; margin-top:40px; }
+.neo-dashboard .cheques-heading { gap:15px; flex-wrap:wrap; margin-bottom:18px; }
+.neo-dashboard .cheques-buttons { display:flex; align-items:center; flex-wrap:wrap; gap:10px; min-width:0; }
+.neo-dashboard .cheques-buttons :is(.entry-link,.filter-toggle) { min-height:42px; display:inline-flex; align-items:center; justify-content:center; padding:8px 15px; border-radius:12px; box-shadow:var(--dashboard-raised); transition:box-shadow .2s,background .2s,color .2s; }
+.neo-dashboard .cheques-buttons :is(.entry-link,.filter-toggle):hover,.neo-dashboard .cheques-buttons :is(.entry-link,.filter-toggle):active { box-shadow:var(--dashboard-inset); }
+.neo-dashboard .filter-panel { grid-template-columns:minmax(160px,2fr) repeat(3,minmax(115px,1fr)) auto; gap:15px; padding:20px; border-radius:20px; box-shadow:var(--shadow); }
+.neo-dashboard .filter-panel label { min-width:0; }
+.neo-dashboard .filter-panel :is(input,select) { min-width:0; min-height:43px; padding:9px 12px; border-radius:12px; box-shadow:var(--dashboard-inset); }
+.neo-dashboard .filter-actions { gap:12px; flex-wrap:wrap; }
+.neo-dashboard .filter-actions .wizard-next { min-height:43px; border-radius:12px; box-shadow:var(--dashboard-raised); }
+.neo-dashboard .filter-actions .wizard-next:hover { box-shadow:var(--dashboard-inset); }
+.neo-dashboard .table-shell { border-radius:19px; box-shadow:var(--shadow); }
+.neo-dashboard .table-scroll { overscroll-behavior-x:contain; }
+.neo-dashboard .dashboard-table th { padding:15px 13px; }
+.neo-dashboard .dashboard-table td { padding:15px 13px; }
+.neo-dashboard .pagination { gap:12px; flex-wrap:wrap; }
+.neo-dashboard .pagination a { display:inline-flex; align-items:center; min-height:40px; padding:7px 13px; border-radius:11px; box-shadow:var(--dashboard-raised); }
+.neo-dashboard .pagination a:hover { box-shadow:var(--dashboard-inset); }
+.neo-dashboard .dashboard-bottom .entry-link { min-height:42px; border-radius:12px; box-shadow:var(--dashboard-raised); }
+.neo-dashboard .dashboard-bottom .entry-link:hover { box-shadow:var(--dashboard-inset); }
+.neo-dashboard .footer { border-radius:23px; box-shadow:var(--shadow); }
+.neo-dashboard :is(.center-nav a,.cheques-buttons a,.filter-toggle,.filter-panel input,.filter-panel select,.filter-panel button,.filter-panel a,.table-scroll,.pagination a,.dashboard-bottom a):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:900px) {
+ .neo-dashboard .filter-panel { grid-template-columns:repeat(2,minmax(0,1fr)); padding:16px; gap:12px; }
+ .neo-dashboard .filter-panel label:first-child { grid-column:1 / -1; }
+}
+@media(max-width:480px) {
+ .neo-dashboard .intro { padding:22px 18px; }
+ .neo-dashboard .cheques-buttons { width:100%; gap:8px; }
+ .neo-dashboard .cheques-buttons :is(.entry-link,.filter-toggle) { flex:1 1 calc(50% - 8px); padding:8px 10px; }
+ .neo-dashboard .filter-panel { grid-template-columns:minmax(0,1fr); }
+ .neo-dashboard .filter-panel label:first-child { grid-column:auto; }
+}
+@media(prefers-reduced-motion:reduce) { .neo-dashboard :is(.center-nav a,.cheques-buttons .entry-link,.cheques-buttons .filter-toggle) { transition:none; } }

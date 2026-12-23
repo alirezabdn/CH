@@ -1,0 +1,49 @@
+/* Watch page: layout and depth only; existing foreground/background colors stay in style.css. */
+.neo-watch { --watch-inset: inset 3px 3px 8px rgba(56,91,128,.11), inset -2px -2px 6px rgba(56,91,128,.11); }
+html[data-theme=dark] .neo-watch { --watch-inset: inset 3px 3px 8px rgba(0,0,0,.2), inset -2px -2px 6px rgba(0,0,0,.2); }
+.neo-watch .topbar { border-radius:23px; box-shadow:var(--shadow); }
+.neo-watch { --center-nav-dark:rgba(145,165,190,.27); --center-nav-light:rgba(255,255,255,.96); }
+html[data-theme=dark] .neo-watch { --center-nav-dark:rgba(5,10,19,.48); --center-nav-light:rgba(70,92,119,.26); }
+.neo-watch .center-nav { gap:12px; }
+.neo-watch .center-nav a { padding:9px 17px; border-radius:13px; box-shadow:4px 4px 8px var(--center-nav-dark), -4px -4px 8px var(--center-nav-light); transition:box-shadow .2s; }
+.neo-watch .center-nav a:hover,.neo-watch .center-nav a:active { box-shadow:inset 4px 4px 8px var(--center-nav-dark), inset -4px -4px 8px var(--center-nav-light); }
+.neo-watch .header-actions .icon-button { border-radius:12px; box-shadow:var(--shadow); }
+.neo-watch .intro { border-radius:25px; box-shadow:var(--shadow); padding:28px 25px; }
+.neo-watch .ras-panel { border-radius:23px; box-shadow:var(--shadow); padding:22px; }
+.neo-watch .watch-layout { gap:22px; }
+.neo-watch .watch-heading { gap:15px; }
+.neo-watch .watch-chart-controls,.neo-watch .watch-report-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; min-width:0; }
+.neo-watch .watch-selector-pair { display:flex; flex-direction:row; align-items:center; gap:10px; min-width:0; padding:6px; border-radius:16px; box-shadow:var(--watch-inset); }
+.neo-watch .watch-selector-label { display:inline-flex; align-items:center; flex:none; min-height:36px; padding:6px 10px; border-radius:12px; box-shadow:var(--shadow); font-weight:600; white-space:nowrap; }
+.neo-watch :is(.watch-chart-controls,.watch-report-controls) select { min-width:100px; max-width:100%; min-height:40px; padding:8px 12px; border-radius:12px; box-shadow:var(--shadow); cursor:pointer; transition:box-shadow .2s,transform .2s; }
+.neo-watch :is(.watch-chart-controls,.watch-report-controls) select:hover { transform:translateY(-1px); }
+.neo-watch :is(.watch-chart-controls,.watch-report-controls) button { min-height:40px; border-radius:12px; padding:8px 14px; box-shadow:var(--shadow); transition:box-shadow .2s; }
+.neo-watch :is(.watch-chart-controls,.watch-report-controls) button:hover { box-shadow:var(--watch-inset); }
+.neo-watch .watch-categories { gap:12px; margin-top:25px; padding:8px; border-radius:17px; box-shadow:var(--watch-inset); flex-wrap:wrap; overflow-x:visible; }
+.neo-watch .watch-categories a { flex:1 1 160px; min-width:160px; min-height:48px; padding:12px 20px; border-radius:12px; }
+.neo-watch .watch-categories a svg { width:20px; height:20px; transition:transform .2s; }
+.neo-watch .watch-categories a:hover svg { transform:scale(1.1); }
+.neo-watch .calendar-modes,.neo-watch .calendar-picker select,.neo-watch .watch-today { border-radius:11px; }
+.neo-watch .watch-calendar,.neo-watch .watch-list { min-width:0; }
+.neo-watch .table-scroll,.neo-watch .chart-scroll { overscroll-behavior-x:contain; }
+.neo-watch .footer { border-radius:23px; box-shadow:var(--shadow); }
+.neo-watch :is(.watch-chart-controls select,.watch-report-controls select,.watch-chart-controls button,.watch-report-controls button,.watch-categories a,.center-nav a):focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+@media(max-width:992px) {
+ .neo-watch .watch-chart-controls { width:100%; }
+ .neo-watch .watch-chart-controls .watch-selector-pair { flex:1 1 220px; justify-content:space-between; }
+ .neo-watch .watch-categories { flex-direction:column; width:100%; }
+ .neo-watch .watch-categories a { flex:0 0 auto; min-width:0; width:100%; justify-content:flex-start; }
+}
+@media(max-width:768px) {
+ .neo-watch .ras-panel { padding:17px; }
+ .neo-watch .watch-report-controls .watch-selector-pair { flex:1 1 210px; justify-content:space-between; }
+}
+@media(max-width:480px) {
+ .neo-watch .intro { padding:22px 18px; }
+ .neo-watch .ras-panel { padding:14px; border-radius:19px; }
+ .neo-watch .watch-chart-controls .watch-selector-pair,.neo-watch .watch-report-controls .watch-selector-pair { width:100%; flex-basis:100%; }
+ .neo-watch .watch-categories { gap:8px; }
+ .neo-watch .watch-categories a { justify-content:center; padding:10px 15px; }
+ .neo-watch .watch-chart-controls button,.neo-watch .watch-report-controls button { flex:1 1 auto; }
+}
+@media(prefers-reduced-motion:reduce) { .neo-watch :is(.center-nav a,.watch-categories a svg,.watch-chart-controls select,.watch-report-controls select,.watch-chart-controls button,.watch-report-controls button) { transition:none; } }

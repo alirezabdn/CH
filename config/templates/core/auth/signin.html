@@ -1,0 +1,13 @@
+{% load static %}<div class="login-page"><section class="login-hero">
+<div class="login-form-container"><div class="form-header"><h1 class="form-title">ورود به حساب کاربری</h1><p class="form-subtitle">برای ادامه، اطلاعات خود را وارد کنید</p></div>
+{% include 'core/auth/messages.html' %}
+<form class="login-form" method="post" data-auth-phone-form>{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+<div class="form-group"><label for="phone" class="form-label">شماره موبایل یا ایمیل</label><input type="tel" id="phone" name="phone" class="form-input" inputmode="numeric" autocomplete="tel-national" maxlength="20" placeholder="09123456789 یا example@domain.com" value="{{ request.POST.phone|default:'' }}" aria-describedby="phone-help" required><small id="phone-help" class="auth-hint">فعلاً فقط شماره موبایل پشتیبانی می‌شود؛ ورود با ایمیل فعال نیست.</small></div>
+<div class="form-group"><label for="password" class="form-label">رمز عبور</label><div class="password-input-container"><input type="password" id="password" class="form-input" placeholder="رمز عبور خود را وارد کنید" disabled aria-describedby="password-help"><button type="button" class="toggle-password" aria-label="نمایش رمز عبور" disabled>◉</button></div><small id="password-help" class="auth-hint">ورود با رمز عبور هنوز فعال نیست.</small></div>
+<div class="form-options"><div class="checkbox-group"><input type="checkbox" id="remember" class="checkbox-input" disabled><label for="remember" class="checkbox-label">مرا به خاطر بسپار</label></div><span class="forgot-password auth-disabled" aria-disabled="true">رمز عبور خود را فراموش کرده‌اید؟</span></div>
+<small class="auth-hint">گزینه‌های یادآوری ورود و بازیابی رمز فعلاً در دسترس نیستند.</small>
+<button type="submit" class="form-button primary" name="action" value="send"><span aria-hidden="true">↪</span> ورود به حساب</button><p class="auth-hint auth-center">با شماره موبایل، کد تأیید دریافت می‌کنید؛ اگر حساب ندارید، پس از تأیید ساخته می‌شود.</p>
+<div class="divider"><span class="divider-text">یا ورود با</span></div><button type="button" class="form-button google" disabled><span aria-hidden="true">◎</span> ادامه با Google</button><small class="auth-hint auth-center">ورود با Google هنوز فعال نیست.</small>
+<div class="signup-link"><p>حساب کاربری ندارید؟ <a href="{% url 'login' %}?mode=signup&amp;next={{ next|urlencode }}">ثبت‌نام کنید</a></p></div></form></div>
+<div class="login-image-container"><img src="{% static 'images/auth/login.png' %}" alt="چک صیادی و امور بانکی" class="login-image"><div class="login-image-overlay"></div><a href="{% url 'home' %}" class="back-button" aria-label="بازگشت به خانه">←</a></div>
+</section></div>
