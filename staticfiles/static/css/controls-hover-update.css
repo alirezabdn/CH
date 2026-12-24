@@ -1,0 +1,37 @@
+/* Scoped to the requested screens. Preserve normal button colors and all form behavior. */
+body.ux-buttons {
+ --ux-shadow-dark:rgba(145,165,190,.27);
+ --ux-shadow-light:rgba(255,255,255,.96);
+ --ux-raised:4px 4px 8px var(--ux-shadow-dark),-4px -4px 8px var(--ux-shadow-light);
+ --ux-inset:inset 4px 4px 8px var(--ux-shadow-dark),inset -4px -4px 8px var(--ux-shadow-light);
+}
+html[data-theme=dark] body.ux-buttons {
+ --ux-shadow-dark:rgba(5,10,19,.48);
+ --ux-shadow-light:rgba(70,92,119,.26);
+}
+/* The home link is not active on these screens; retain the raised/inset shadows. */
+body.ux-nav-clear .center-nav a,
+body.ux-nav-clear .center-nav a:first-child,
+body.ux-nav-clear .center-nav a:hover,
+body.ux-nav-clear .center-nav a:first-child:hover,
+body.ux-nav-clear .center-nav a:active {
+ color:var(--ink); background:transparent;
+}
+/* Dashboard row actions now look like the other raised controls. */
+body.ux-buttons.neo-dashboard .dashboard-table button.black-action {
+ display:inline-flex; align-items:center; justify-content:center;
+ min-height:32px; padding:5px 11px; margin:4px 3px;
+ color:var(--ink); background:var(--surface); border:1px solid var(--line);
+ border-radius:10px; text-decoration:none; box-shadow:var(--ux-raised); cursor:pointer;
+}
+/* Make all requested page controls match the filter button while hovered/pressed.
+   Selected/disabled states and the original palette return when not hovered. */
+body.ux-buttons.ux-buttons.ux-buttons.ux-buttons main :is(button:not(:disabled),a.entry-link,a.black-action,.pagination a,.ras-paging a,.watch-categories a,.calendar-modes a,.calendar-navigation a,.watch-today,.clear-date):is(:hover,:active) {
+ color:var(--ink); background:var(--surface); border-color:var(--line);
+ box-shadow:var(--ux-inset); filter:none;
+}
+/* Keep the text inside an active choice legible against the shared hover surface. */
+body.ux-buttons.ux-buttons main .choice-card:not(:disabled):is(:hover,:active) :is(strong,small) { color:var(--ink); }
+@media(prefers-reduced-motion:reduce) {
+ body.ux-buttons main :is(button,a.entry-link,a.black-action,.pagination a,.ras-paging a,.watch-categories a,.calendar-modes a,.calendar-navigation a,.watch-today,.clear-date) { transition:none; }
+}

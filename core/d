@@ -1,0 +1,23 @@
+[0;1;32m●[0m rascheck.service - RasCheck Gunicorn
+     Loaded: loaded (/etc/systemd/system/rascheck.service; enabled; vendor preset: enabled)
+     Active: [0;1;32mactive (running)[0m since Sun 2026-12-20 00:02:51 +0330; 10s ago
+   Main PID: 85461 (gunicorn)
+      Tasks: 5 (limit: 4645)
+     Memory: 110.2M
+        CPU: 1.100s
+     CGroup: /system.slice/rascheck.service
+             ├─85461 /var/www/rascheck/venv/bin/python3 /var/www/rascheck/venv/bin/gunicorn --workers 3 --bind unix:/var/www/rascheck/rascheck.sock config.wsgi:application
+             ├─85462 /var/www/rascheck/venv/bin/python3 /var/www/rascheck/venv/bin/gunicorn --workers 3 --bind unix:/var/www/rascheck/rascheck.sock config.wsgi:application
+             ├─85463 /var/www/rascheck/venv/bin/python3 /var/www/rascheck/venv/bin/gunicorn --workers 3 --bind unix:/var/www/rascheck/rascheck.sock config.wsgi:application
+             └─85464 /var/www/rascheck/venv/bin/python3 /var/www/rascheck/venv/bin/gunicorn --workers 3 --bind unix:/var/www/rascheck/rascheck.sock config.wsgi:application
+
+Dec 20 00:02:51 cloudservice-429969 systemd[1]: Stopped RasCheck Gunicorn.
+Dec 20 00:02:51 cloudservice-429969 systemd[1]: rascheck.service: Consumed 1.387s CPU time.
+Dec 20 00:02:51 cloudservice-429969 systemd[1]: Started RasCheck Gunicorn.
+Dec 20 00:02:51 cloudservice-429969 gunicorn[85461]: [2026-12-20 00:02:51 +0330] [85461] [INFO] Starting gunicorn 26.2.0
+Dec 20 00:02:51 cloudservice-429969 gunicorn[85461]: [2026-12-20 00:02:51 +0330] [85461] [INFO] Listening at: unix:/var/www/rascheck/rascheck.sock (85461)
+Dec 20 00:02:51 cloudservice-429969 gunicorn[85461]: [2026-12-20 00:02:51 +0330] [85461] [INFO] Using worker: sync
+Dec 20 00:02:51 cloudservice-429969 gunicorn[85462]: [2026-12-20 00:02:51 +0330] [85462] [INFO] Booting worker with pid: 85462
+Dec 20 00:02:51 cloudservice-429969 gunicorn[85463]: [2026-12-20 00:02:51 +0330] [85463] [INFO] Booting worker with pid: 85463
+Dec 20 00:02:51 cloudservice-429969 gunicorn[85464]: [2026-12-20 00:02:51 +0330] [85464] [INFO] Booting worker with pid: 85464
+Dec 20 00:02:51 cloudservice-429969 gunicorn[85461]: [2026-12-20 00:02:51 +0330] [85461] [INFO] Control socket listening at /home/rascheck/.gunicorn/gunicorn.ctl

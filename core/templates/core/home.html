@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% load static persian %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/home-neumorphism.css' %}?v=3">{% endblock %}
+{% block body_class %}neo-home{% endblock %}
+{% block content %}
+<section class="intro"><span class="intro-ornament intro-ornament-one" aria-hidden="true"></span><span class="intro-ornament intro-ornament-two" aria-hidden="true"></span><span class="intro-badge"><span></span> همراه هوشمند مدیریت چک‌های شما</span><h1>خدمات سامانه <span>راس‌چک</span></h1><p class="intro-lead">انتخاب کنید و وارد بخش مورد نظر شوید</p><p class="intro-desc">در این بخش می‌توانید خدمات مختلف سامانه راس‌چک را مشاهده کنید. هر خدمت شامل خدمات پایه و<br class="desktop-only"> خدمات ویژه است که می‌توانید با کلیک بر روی آن وارد شوید.</p></section>
+{% if request.user.is_authenticated %}{% include 'core/home_reminders.html' %}{% endif %}
+{% if request.user.is_authenticated and sandbox_payment_enabled %}<p style="text-align:center;margin:1rem"><a href="{% url 'payments:page' %}">آزمایش درگاه پرداخت (Sandbox؛ بدون پرداخت واقعی)</a></p>{% endif %}
+<section id="services" class="section"><div class="section-heading"><div><span class="eyebrow">همه چیز در یک جا</span><h2>خدمات پایه</h2><span class="service-access-note">رایگان · نیازمند ورود</span></div><span class="section-number">۰۱ / خدمات</span></div><div class="services-grid">{% for item in services %}{% include 'core/service_card.html' %}{% endfor %}</div></section>
+<section class="section special-section"><div class="section-heading"><div><span class="eyebrow">با خیال راحت‌تر برنامه‌ریزی کنید</span><h2>خدمات ویژه</h2><span class="service-access-note">پرداخت بر اساس مصرف · نیازمند ورود</span></div><span class="section-number">۰۲ / یادآوری</span></div><p class="special-access-note">پیامک و تماس واقعی هنوز فعال نیستند؛ فعلاً فقط پیش‌نویس آزمایشی ثبت می‌شود و قیمت و پرداخت بعداً مشخص خواهد شد.</p><div class="services-grid">{% for item in special %}{% include 'core/service_card.html' %}{% endfor %}</div></section>
+{% endblock %}
+

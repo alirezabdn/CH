@@ -1,0 +1,63 @@
+{% load persian %}
+{% if messages %}{% for message in messages %}<p class="success-message" role="status">{{ message }}</p>{% endfor %}{% endif %}
+<section id="due-reminders" class="home-reminders" aria-labelledby="reminders-heading">
+ <div class="reminder-heading"><div><span class="reminder-eyebrow">یادآوری‌های شما</span><h2 id="reminders-heading">یادآوری چک‌ها</h2></div><span class="reminder-summary">{{ unread_reminder_count|fa }} یادآوری</span></div>
+ <p class="reminder-explainer">یادآوری‌ها فقط داخل سایت هستند و پاسخ‌ها استعلام بانکی محسوب نمی‌شوند. برای مشاهده چک‌های بیشتر، داخل هر ستون بالا و پایین بروید.</p>
+ {% if due_reminders or home_self_reminders or home_reminders or registration_reminders or spending_reminders %}<p class="reminder-scroll-hint" id="reminder-scroll-hint">در صورت نیاز برای دیدن یادآوری‌ها، به طرفین بکشید.</p>{% endif %}
+ <div class="reminder-category-grid" role="region" aria-label="دسته‌های یادآوری" tabindex="0">
+ {% if due_reminders or home_self_reminders %}
+ <section class="reminder-category" aria-labelledby="due-category-heading">
+  <h3 id="due-category-heading">سررسید چک</h3><p>از روز سررسید تا اعلام پاس‌شدن</p>
+  <div class="reminder-category-items" role="region" aria-label="چک‌های سررسید چک" tabindex="0">
+  {% for cheque in due_reminders %}
+   <article class="reminder-item is-unread" id="due-cheque-{{ cheque.pk }}">
+    <div class="reminder-item-top"><div class="reminder-icon" aria-hidden="true">◷</div><div class="reminder-copy"><strong>سررسید چک {{ cheque.serial|default:cheque.pk|fa }}</strong><span>{{ cheque.issuer|default:cheque.counterparty }} · {{ cheque.amount|toman }} تومان</span><a href="{% url 'cheques' %}?focus={{ cheque.pk }}#cheque-{{ cheque.pk }}">مشاهده چک</a></div></div>
+    {% if cheque.unpaid_reported and not cheque.followup_choice %}
+     <strong>خودتان پیگیری می‌کنید یا سامانه پیگیری کند؟</strong>
+     <form method="post" action="{% url 'choose_followup' cheque.pk %}" class="due-actions">{% csrf_token %}<button name="choice" value="self" class="due-secondary">خودم پیگیری می‌کنم</button><button name="choice" value="service" class="due-yes">سامانه پیگیری کند</button></form>
+    {% elif cheque.unpaid_reported and cheque.followup_choice == 'service' and cheque.due_followup_channels == 'pending' %}
+     <p>روش پیگیری سررسید را انتخاب کنید.</p><a class="reminder-open" href="{% url 'select_followup_channels' cheque.pk 'due' %}">انتخاب روش پیگیری ←</a>
+    {% else %}
+     <strong>آیا چک پاس شده است؟</strong><p>پاسخ شما صرفاً اظهار شخصی است؛ استعلام بانکی نیست.</p>
+     <form method="post" action="{% url 'due_response' cheque.pk %}" class="due-actions">{% csrf_token %}<button name="answer" value="yes" class="due-yes">بله، پاس شده</button><button name="answer" value="no" class="due-no">خیر، پاس نشده</button></form>
+    {% endif %}
+   </article>
+  {% endfor %}
+  {% for item in home_self_reminders %}<article class="reminder-item is-unread"><strong>یادآوری قبلی پیگیری شخصی چک {{ item.cheque.pk|fa }}</strong><p>{{ item.scheduled_jalali|fa }}</p><form method="post" action="{% url 'open_self_reminder' item.cheque.pk %}">{% csrf_token %}<button class="reminder-open">مشاهده یادآوری ←</button></form></article>{% endfor %}
+  </div>
+ </section>{% endif %}
+ {% if home_reminders or registration_reminders %}
+ <section class="reminder-category" aria-labelledby="followup-category-heading">
+  <h3 id="followup-category-heading">پیگیری چک</h3><p>ثبت چک و اطلاع‌رسانی پیش از سررسید</p>
+  <div class="reminder-category-items" role="region" aria-label="چک‌های پیگیری چک" tabindex="0">
+  {% for cheque in home_reminders %}
+   <article class="reminder-item is-unread"><div class="reminder-item-top"><div class="reminder-icon" aria-hidden="true">◷</div><div class="reminder-copy"><strong>{{ cheque.reminder_days|fa }} روز تا سررسید چک</strong><span>چک {{ cheque.serial|default:cheque.pk|fa }} · {{ cheque.due_jalali|fa }}</span></div></div><p>{{ cheque.issuer|default:cheque.counterparty }} · {{ cheque.amount|toman }} تومان</p><form method="post" action="{% url 'open_reminder' cheque.pk %}">{% csrf_token %}<button class="reminder-open">متوجه شدم</button></form></article>
+  {% endfor %}
+  {% for cheque in registration_reminders %}
+   <article class="reminder-item is-unread" id="registration-cheque-{{ cheque.pk }}"><div class="reminder-item-top"><div class="reminder-icon" aria-hidden="true">◷</div><div class="reminder-copy"><strong>پیگیری ثبت چک {{ cheque.serial|default:cheque.pk|fa }}</strong><span>{{ cheque.issuer|default:cheque.counterparty }}</span></div></div>
+   {% if cheque.registration_answered_on == today_local and cheque.due_registration_answer == 'no' and not cheque.registration_followup_choice %}
+    <strong>خودتان پیگیری می‌کنید یا سامانه پیگیری کند؟</strong><form method="post" action="{% url 'registration_followup' cheque.pk %}" class="due-actions">{% csrf_token %}<button name="choice" value="self" class="due-secondary">خودم پیگیری می‌کنم</button><button name="choice" value="service" class="due-yes">سامانه پیگیری کند</button></form>
+   {% elif cheque.registration_followup_choice == 'service' and cheque.registration_followup_channels == 'pending' %}
+    <p>روش پیگیری ثبت چک را انتخاب کنید.</p><a class="reminder-open" href="{% url 'select_followup_channels' cheque.pk 'registration' %}">انتخاب روش پیگیری ←</a>
+   {% else %}
+    <strong>آیا چک به نام شما ثبت شده است؟</strong><p>پاسخ فقط اظهار شماست و استعلام بانکی نیست.</p><form method="post" action="{% url 'daily_registration_response' cheque.pk %}" class="due-actions">{% csrf_token %}<button name="answer" value="yes" class="due-yes">بله، ثبت شده</button><button name="answer" value="no" class="due-no">خیر، ثبت نشده</button></form>
+   {% endif %}
+   </article>
+  {% endfor %}
+  </div>
+ </section>{% endif %}
+ {% if spending_reminders %}
+ <section class="reminder-category" aria-labelledby="spending-category-heading">
+  <h3 id="spending-category-heading">هنوز تصمیم نگرفتم</h3><p>انتخاب مقصد خرج چک</p>
+  <div class="reminder-category-items" role="region" aria-label="چک‌های هنوز تصمیم نگرفتم" tabindex="0">
+  {% for cheque in spending_reminders %}
+   <article class="reminder-item is-unread" id="spending-cheque-{{ cheque.pk }}"><div class="reminder-item-top"><div class="reminder-icon" aria-hidden="true">◷</div><div class="reminder-copy"><strong>مقصد خرج چک {{ cheque.serial|default:cheque.pk|fa }}</strong><span>{{ cheque.issuer|default:cheque.counterparty }}</span></div></div>
+    <strong>این چک را به چه کسی خرج می‌کنید؟</strong><p>{% if cheque.due_date == today_local %}امروز آخرین روز یادآوری مقصد است.{% else %}اگر هنوز تصمیم نگرفته‌اید، فردا دوباره یادآوری می‌شود.{% endif %}</p>
+    <form method="post" action="{% url 'spending_reminder_response' cheque.pk %}" class="party-form">{% csrf_token %}<label>مقصد چک <select name="choice" required><option value="not_yet">هنوز تصمیم نگرفته‌ام</option><option value="self">به خودم خرج می‌کنم</option><option value="other">شخص / شرکت دیگر</option></select></label><label>نام شخص / شرکت (برای گزینه شخص / شرکت دیگر) <input name="beneficiary" maxlength="150"></label><button class="due-yes">ثبت پاسخ</button></form>
+   </article>
+  {% endfor %}
+  </div>
+ </section>{% endif %}
+ </div>
+ {% if not due_reminders and not home_self_reminders and not home_reminders and not registration_reminders and not spending_reminders %}<div class="reminder-empty"><span aria-hidden="true">✓</span><div><strong>یادآوری فعالی ندارید</strong><p>زمان یادآوری بعدی در همین بخش نمایش داده می‌شود.</p></div></div>{% endif %}
+</section>

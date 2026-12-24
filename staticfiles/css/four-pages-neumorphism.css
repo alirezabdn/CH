@@ -1,0 +1,63 @@
+/* Four service screens. Existing colors, fields, data and application logic remain intact. */
+.neo-four {
+ --four-dark:rgba(145,165,190,.27); --four-light:rgba(255,255,255,.96);
+ --four-raised:4px 4px 8px var(--four-dark),-4px -4px 8px var(--four-light);
+ --four-inset:inset 4px 4px 8px var(--four-dark),inset -4px -4px 8px var(--four-light);
+}
+html[data-theme=dark] .neo-four { --four-dark:rgba(5,10,19,.48); --four-light:rgba(70,92,119,.26); }
+.neo-four .topbar,.neo-four .footer { border-radius:23px; box-shadow:var(--shadow); }
+.neo-four .center-nav { gap:12px; }
+.neo-four .center-nav a { padding:9px 17px; border-radius:13px; box-shadow:var(--four-raised); transition:box-shadow .2s; }
+.neo-four .center-nav a:hover,.neo-four .center-nav a:active { box-shadow:var(--four-inset); }
+.neo-four .header-actions .icon-button { border-radius:12px; box-shadow:var(--shadow); }
+.neo-four .intro { padding:28px 25px; border-radius:25px; box-shadow:var(--shadow); }
+.neo-four .table-shell,.neo-four .ras-table-wrap { min-width:0; border-radius:19px; box-shadow:var(--shadow); }
+.neo-four .table-scroll { overscroll-behavior-x:contain; }
+.neo-four :is(.pagination a,.black-filter-form .entry-link,.black-filter-form .black-action,.ras-buttons button,.ras-add,.ras-delete,.ras-search button,.ras-list-actions button,.ras-paging button,.ras-receipt-actions button,.ras-save button,.wizard-actions button,.add-phone,.remove-phone) { border-radius:12px; box-shadow:var(--four-raised); transition:box-shadow .18s; }
+.neo-four :is(.pagination a,.black-filter-form .entry-link,.black-filter-form .black-action,.ras-buttons button,.ras-add,.ras-delete,.ras-search button,.ras-list-actions button,.ras-paging button,.ras-receipt-actions button,.ras-save button,.wizard-actions button,.add-phone,.remove-phone):not(:disabled):is(:hover,:active) { box-shadow:var(--four-inset); }
+.neo-four :is(.center-nav a,button,a,input,select,textarea,.table-scroll):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.neo-followup :is(.black-cheques,.black-people) { min-width:0; margin-top:34px; }
+.neo-followup .black-title { gap:12px; flex-wrap:wrap; }
+.neo-followup .followup-notice { border-radius:17px; padding:16px 18px; line-height:2; }
+.neo-followup .black-filters { border-radius:20px; padding:18px; box-shadow:var(--shadow); }
+.neo-followup .black-filter-form { gap:12px; flex-wrap:wrap; min-width:0; }
+.neo-followup .black-filter-form label { min-width:0; }
+.neo-followup .black-filter-form input { min-width:0; min-height:43px; border-radius:12px; box-shadow:var(--four-inset); }
+.neo-followup .black-filter-form :is(button,a) { min-height:42px; display:inline-flex; align-items:center; justify-content:center; }
+.neo-followup .pagination { gap:12px; flex-wrap:wrap; }
+.neo-followup .pagination a { min-height:40px; display:inline-flex; align-items:center; padding:7px 13px; }
+.neo-rasgiri .ras-form,.neo-rasgiri .ras-panel { min-width:0; }
+.neo-rasgiri .ras-panel { padding:22px; border-radius:22px; box-shadow:var(--shadow); }
+.neo-rasgiri :is(.ras-heading,.ras-list-actions,.ras-buttons,.ras-receipt,.ras-receipt-actions,.ras-paging) { gap:12px; flex-wrap:wrap; }
+.neo-rasgiri :is(.ras-search input,.ras-table input) { min-width:0; border-radius:11px; box-shadow:var(--four-inset); }
+.neo-rasgiri .ras-search input { min-height:43px; }
+.neo-rasgiri :is(.ras-help,.ras-result,.ras-receipt,.ras-info) { border-radius:16px; }
+.neo-rasgiri :is(.ras-buttons button,.ras-search button,.ras-list-actions button,.ras-receipt-actions button,.ras-save button) { min-height:42px; }
+.neo-wizard .wizard-shell { min-width:0; }
+.neo-wizard .wizard-card { border-radius:25px; box-shadow:var(--shadow); }
+.neo-wizard .progress-item > span { box-shadow:var(--four-raised); }
+.neo-wizard :is(.color-guide,.mini-info,.warning,.form-alert,.form-confirm,.flow-choice) { border-radius:16px; }
+.neo-wizard .choice-grid { gap:14px; }
+.neo-wizard .choice-card { border-radius:18px; box-shadow:var(--four-raised); transition:box-shadow .18s; }
+.neo-wizard .choice-card:is(:hover,:active),.neo-wizard .choice-card.selected { box-shadow:var(--four-inset); }
+.neo-wizard :is(.cheque-form input:not([type=radio]):not([type=hidden]),.cheque-form select,.cheque-form textarea) { min-width:0; border-radius:12px; box-shadow:var(--four-inset); }
+.neo-wizard .wizard-actions { gap:12px; flex-wrap:wrap; }
+.neo-wizard .wizard-actions button { min-height:44px; }
+.neo-wizard .phone-row input { min-width:0; }
+@media(max-width:768px) {
+ .neo-four .intro { padding:24px 20px; }
+ .neo-rasgiri .ras-panel { padding:16px; }
+ .neo-followup .black-filters { padding:15px; }
+}
+@media(max-width:480px) {
+ .neo-four .intro { padding:21px 18px; }
+ .neo-followup .black-filter-form { align-items:stretch; }
+ .neo-followup .black-filter-form label { flex:1 1 100%; width:100%; }
+ .neo-followup .black-filter-form input { width:100%; }
+ .neo-rasgiri .ras-search { flex-wrap:wrap; }
+ .neo-rasgiri .ras-search input { flex:1 1 100%; }
+ .neo-rasgiri .ras-list-actions { align-items:stretch; }
+ .neo-wizard .wizard-card { padding-inline:16px; }
+ .neo-wizard .progress { margin-inline:0; }
+}
+@media(prefers-reduced-motion:reduce) { .neo-four :is(.center-nav a,button,.choice-card) { transition:none; } }

@@ -1,0 +1,67 @@
+{% load static persian %}<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#3278c9"><meta name="description" content="راس‌چک، همراه شما در مدیریت ساده و هوشمند چک‌ها"><title>{% block title %}راس‌چک | خدمات مدیریت چک{% endblock %}</title><link rel="manifest" href="{% url 'manifest' %}"><link rel="icon" href="{% static 'images/icon-192.png' %}"><link rel="apple-touch-icon" href="{% static 'images/icon-192.png' %}"><link rel="stylesheet" href="{% static 'css/style.css' %}?v=reminder-columns24"><link rel="stylesheet" href="{% static 'css/bottom-nav.css' %}?v=1">{% block extra_head %}{% endblock %}<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script></head>
+<body class="{% block body_class %}{% endblock %}{% if request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'about' or request.resolver_match.url_name == 'login' %} has-bottom-nav{% endif %}">
+<script>
+/* Every user-facing internal page has a single, local Back destination. */
+(function () {
+  'use strict';
+  var home = new URL("{% url 'home' %}", window.location.href);
+  if (window.location.pathname === home.pathname) return;
+  var homeState = '__rascheck_back_home_v1';
+  var pageState = '__rascheck_back_page_v1';
+  try {
+    window.addEventListener('popstate', function (event) {
+      if (event.state && event.state[homeState]) window.location.replace(home.href);
+    });
+    if (!(history.state && history.state[pageState])) {
+      var current = window.location.href;
+      var sentinel = {}; sentinel[homeState] = true;
+      var currentState = {}; currentState[pageState] = true;
+      history.replaceState(sentinel, '', home.href);
+      history.pushState(currentState, '', current);
+    }
+    // Some Firefox versions skip a script-created history entry made before
+    // the user interacts. Renew it once on a genuine page click.
+    if (/Firefox\//.test(navigator.userAgent)) {
+      function activateBack(event) {
+        if (!event.isTrusted) return;
+        document.removeEventListener('click', activateBack, true);
+        document.removeEventListener('keydown', activateBack, true);
+        try {
+          var current = location.href;
+          var sentinel = {}; sentinel[homeState] = true;
+          var currentState = {}; currentState[pageState] = true;
+          history.replaceState(sentinel, '', home.href);
+          history.pushState(currentState, '', current);
+        } catch (ignored) {}
+      }
+      document.addEventListener('click', activateBack, true);
+      document.addEventListener('keydown', activateBack, true);
+    }
+    // Same-page anchors should still scroll, without placing an extra entry
+    // between the current page and the Back-to-home destination.
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var link = event.target.closest && event.target.closest('a[href]');
+      if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+      var target = new URL(link.href, window.location.href);
+      if (target.origin !== location.origin || target.pathname !== location.pathname || target.search !== location.search || !target.hash) return;
+      var id;
+      try { id = decodeURIComponent(target.hash.slice(1)); } catch (e) { return; }
+      var section = document.getElementById(id) || document.getElementsByName(id)[0];
+      if (!section) return;
+      event.preventDefault();
+      history.replaceState(history.state, '', target.href);
+      section.scrollIntoView();
+    });
+  } catch (e) {
+    // If history is unavailable, retain normal browser navigation and links.
+  }
+}());
+</script>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9M10 21h4"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol></svg>
+<header class="topbar wrap"><a class="brand" href="{% url 'home' %}" aria-label="راس‌چک، صفحه اصلی"><span class="brand-mark">✓</span><span>راس<span>‌</span>چک</span></a><button class="mobile-menu icon-button" id="menuButton" aria-label="باز کردن فهرست" aria-expanded="false"><svg><use href="#i-menu"/></svg></button><nav class="nav center-nav" id="nav"><a href="{% url 'home' %}">خانه</a><a href="{% url 'home' %}#services">خدمات</a><a href="{% url 'about' %}">درباره ما</a></nav><div class="header-actions"><a class="icon-button notification" href="{% if request.user.is_authenticated %}{% url 'home' %}#due-reminders{% else %}{% url 'login' %}?next={% url 'home' %}{% endif %}" aria-label="یادآوری‌ها"><svg><use href="#i-bell"/></svg></a><button class="icon-button theme-button" id="themeToggle" aria-label="تغییر حالت روشن و تیره"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button><a class="profile" href="{% if request.user.is_authenticated %}{% url 'home' %}#due-reminders{% else %}{% url 'login' %}{% endif %}" aria-label="{% if request.user.is_authenticated %}حساب کاربری، {{ unread_reminder_count|fa }} یادآوری خوانده‌نشده{% else %}ورود یا ثبت‌نام{% endif %}"><span class="avatar"><svg><use href="#i-user"/></svg>{% if request.user.is_authenticated and unread_reminder_count %}<span class="reminder-count">{{ unread_reminder_count|fa }}</span>{% endif %}</span><span>{% if request.user.is_authenticated %}{{ request.user.username }}{% else %}ورود / ثبت‌نام{% endif %}<small>حساب کاربری</small></span></a>{% if request.user.is_authenticated %}<form method="post" action="{% url 'logout' %}" class="header-logout-form">{% csrf_token %}<button type="submit" class="header-logout" aria-label="خروج از حساب">خروج</button></form>{% endif %}</div></header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+<footer class="footer wrap"><div class="footer-columns"><div><h3>دسترسی سریع</h3><a href="{% url 'home' %}">خانه</a><a href="{% url 'home' %}#services">خدمات</a><a href="{% url 'about' %}">درباره ما</a></div><div><h3>خدمات ما</h3><a href="{% url 'rasgiri' %}">راس‌گیری چک صیادی</a><a href="{% url 'reminders' %}">یادآوری سررسید</a><a href="{% url 'watch' %}">دیده‌بان چک‌ها</a><a href="{% url 'cheque_create' %}">ثبت و مدیریت چک</a></div><div><h3>تماس با ما</h3><p>راه‌های ارتباطی پس از راه‌اندازی اعلام می‌شود.</p><span class="trust-note">نماد اعتماد در آینده</span></div><div class="download"><h3>دریافت اپلیکیشن</h3><p>راس‌چک را به صفحه اصلی گوشی اضافه کنید.</p><button class="download-btn android" data-install="android"><svg><use href="#i-download"/></svg> نصب برای Android</button><button class="download-btn ios" data-install="ios"><svg><use href="#i-download"/></svg> نصب برای iOS</button></div></div><div class="copyright">© راس‌چک · تمامی حقوق محفوظ است.</div></footer>
+{% if request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'about' or request.resolver_match.url_name == 'login' %}{% include 'core/bottom_nav.html' %}<script src="{% static 'js/bottom-nav.js' %}?v=1" defer></script>{% endif %}
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="{% static 'js/app.js' %}?v=filter2" defer></script></body></html>

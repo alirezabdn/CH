@@ -1,0 +1,70 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}درباره ما | راس‌چک{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/home-neumorphism.css' %}?v=3"><link rel="stylesheet" href="{% static 'css/about-neumorphism.css' %}?v=1">{% endblock %}
+{% block body_class %}neo-home neo-about{% endblock %}
+{% block content %}
+<div class="about-page">
+  <header class="about-page-heading">
+    <span class="about-kicker"><span aria-hidden="true"></span> آشنایی با راس‌چک</span>
+    <h1>درباره <span>راس‌چک</span></h1>
+    <p>همراه شما برای مدیریت ساده‌تر و آگاهانه‌تر چک‌ها</p>
+  </header>
+
+  <section class="about-hero" aria-labelledby="about-hero-heading">
+    <div class="about-hero-content">
+      <span class="about-overline"><span aria-hidden="true">✦</span> همراه هوشمند چک‌های شما</span>
+      <h2 id="about-hero-heading">مدیریت چک،<br><span>ساده‌تر از همیشه</span></h2>
+      <p>راس‌چک برای ساده‌تر کردن ثبت، پیگیری و مدیریت چک‌ها طراحی می‌شود؛ تا اطلاعات مورد نیازتان را یک‌جا و به‌سادگی در دسترس داشته باشید و برای سررسیدها بهتر برنامه‌ریزی کنید.</p>
+      <div class="about-hero-actions"><a class="about-button about-button-primary" href="{% url 'home' %}#services">مشاهده خدمات <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="about-button about-button-soft" href="#about-faq">سؤالات متداول <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div class="about-hero-visual"><img src="{% static 'images/about-check-illustration.jpg' %}" alt="" width="1200" height="896" fetchpriority="high"><span class="about-visual-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg> برای مدیریت بهتر چک‌ها</span></div>
+  </section>
+
+  <section class="about-purpose" aria-label="هدف و چشم‌انداز">
+    <article class="about-purpose-card">
+      <div class="about-icon about-icon-blue"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4m0 1c4-3 8 3 14 0v10c-6 3-10-3-14 0"/></svg></div>
+      <span class="about-card-tag">آنچه برایش تلاش می‌کنیم</span><h2>هدف ما</h2>
+      <p>کمک به افراد و کسب‌وکارها برای دسترسی ساده‌تر به اطلاعات چک و کاهش پیچیدگی کارهای روزمره.</p>
+      <ul class="about-check-list"><li>اطلاعات منظم در یک حساب</li><li>یادآوری درون‌سایتی سررسیدها</li><li>ابزارهای کاربردی برای محاسبه و گزارش</li></ul>
+    </article>
+    <article class="about-purpose-card">
+      <div class="about-icon about-icon-violet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+      <span class="about-card-tag">نگاه ما به آینده</span><h2>چشم‌انداز ما</h2>
+      <p>توسعه تجربه‌ای روشن، قابل فهم و کاربردی برای همراهی کاربران در مدیریت چک‌ها.</p>
+      <ul class="about-check-list"><li>تجربه ساده در موبایل و رایانه</li><li>توسعه تدریجی قابلیت‌ها</li><li>شفافیت درباره وضعیت خدمات</li></ul>
+    </article>
+  </section>
+
+  <section class="about-section" aria-labelledby="about-values-heading">
+    <div class="about-section-heading"><span>نگاه ما در راس‌چک</span><h2 id="about-values-heading">ارزش‌های ما</h2><p>چیزهایی که در طراحی تجربه راس‌چک برایمان اهمیت دارند</p></div>
+    <div class="about-values-grid">
+      <article class="about-value-card"><div class="about-icon about-icon-blue"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4 3 7 8 9 5-2 8-5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>شفافیت</h3><p>وضعیت خدمات و محدودیت‌های آن‌ها را روشن و قابل فهم بیان می‌کنیم.</p></article>
+      <article class="about-value-card"><div class="about-icon about-icon-mint"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg></div><h3>سادگی</h3><p>تلاش می‌کنیم کارهای روزمره مربوط به چک آسان‌تر و منظم‌تر باشند.</p></article>
+      <article class="about-value-card"><div class="about-icon about-icon-violet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 5-5 4 3 7-8"/><path d="M15 6h5v5"/></svg></div><h3>بهبود مستمر</h3><p>قابلیت‌ها را به‌تدریج و متناسب با نیازهای استفاده توسعه می‌دهیم.</p></article>
+      <article class="about-value-card"><div class="about-icon about-icon-peach"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg></div><h3>کاربرمحوری</h3><p>سعی داریم اطلاعات و ابزارها در زمان نیاز در دسترس و قابل فهم باشند.</p></article>
+    </div>
+  </section>
+
+  <section class="about-how" aria-labelledby="about-how-heading">
+    <div class="about-section-heading"><span>در چند قدم ساده</span><h2 id="about-how-heading">کار با راس‌چک</h2><p>از ثبت اطلاعات تا مرور وضعیت چک‌ها</p></div>
+    <div class="about-step-grid">
+      <article class="about-step"><span class="about-step-number">۰۱</span><div><h3>ثبت و مدیریت</h3><p>اطلاعات چک‌های خود را در دفترچه ثبت و مرور کنید.</p></div></article>
+      <article class="about-step"><span class="about-step-number">۰۲</span><div><h3>محاسبه و گزارش</h3><p>از ابزارهای رأس‌گیری، ماشین‌حساب و دیده‌بان استفاده کنید.</p></div></article>
+      <article class="about-step"><span class="about-step-number">۰۳</span><div><h3>پیگیری در سایت</h3><p>یادآوری‌ها را در حساب خود ببینید و وضعیت را بر اساس اطلاعات خود ثبت کنید.</p></div></article>
+    </div>
+  </section>
+
+  <section class="about-faq" id="about-faq" aria-labelledby="about-faq-heading">
+    <div class="about-section-heading"><span>بیشتر بدانید</span><h2 id="about-faq-heading">سؤالات متداول</h2><p>پاسخ چند پرسش درباره امکانات فعلی راس‌چک</p></div>
+    <div class="about-faq-list">
+      <details><summary>راس‌چک چه کاربردی دارد؟<span aria-hidden="true"></span></summary><p>راس‌چک ابزارهایی برای ثبت و مدیریت چک، رأس‌گیری، محاسبه، مرور گزارش‌ها و یادآوری درون‌سایتی فراهم می‌کند.</p></details>
+      <details><summary>یادآوری سررسید چگونه نمایش داده می‌شود؟<span aria-hidden="true"></span></summary><p>برای چک‌های دریافتی واجد شرایط، اطلاع‌های هفت و سه روز پیش از سررسید و پرسش روزانه از روز سررسید درون سایت نمایش داده می‌شوند.</p></details>
+      <details><summary>آیا پیامک یا تماس پیگیری ارسال می‌شود؟<span aria-hidden="true"></span></summary><p>خیر. در حال حاضر پیامک و تماس واقعی فعال نیستند و گزینه‌های پیگیری برای نمایش فهرست و ذخیره پیش‌نویس آزمایشی در سامانه هستند.</p></details>
+      <details><summary>آیا وضعیت چک استعلام بانکی است؟<span aria-hidden="true"></span></summary><p>خیر. وضعیت ثبت یا پاس‌شدن بر اساس اطلاعات و اعلام شما نمایش داده می‌شود و تأیید رسمی یا استعلام بانکی نیست.</p></details>
+      <details><summary>هزینه استفاده از خدمات چگونه است؟<span aria-hidden="true"></span></summary><p>خدمات پایه رایگان و نیازمند ورود هستند. خدمات ویژه فعلاً ارائه نمی‌شوند؛ برای آینده به‌صورت به‌ازای مصرف در نظر گرفته شده‌اند و قیمت و پرداخت آن‌ها هنوز تعیین نشده است.</p></details>
+    </div>
+  </section>
+
+  <section class="about-cta" aria-labelledby="about-cta-heading"><div><span>همراه شما در مسیر مدیریت بهتر</span><h2 id="about-cta-heading">آماده‌اید خدمات راس‌چک را ببینید؟</h2><p>ابزار مورد نیازتان را از میان خدمات انتخاب کنید.</p></div><a class="about-button about-button-primary" href="{% url 'home' %}#services">مشاهده خدمات <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></section>
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% load persian %}{% block title %}پیگیری چک پاس‌نشده | راس‌چک{% endblock %}{% block content %}
+<div class="wizard-breadcrumb"><a href="{% url 'home' %}">خانه</a> / <a href="{% url 'blacklist' %}">لیست سیاه</a> / پیگیری چک</div><section class="party-card unpaid-review"><h1>پیگیری چک پاس‌نشده</h1><p>چک شماره {{ cheque.serial|default:cheque.pk|fa }} · {{ cheque.issuer|default:cheque.counterparty }}</p>
+{% if messages %}{% for message in messages %}<div class="form-alert" role="alert">{{ message }}</div>{% endfor %}{% endif %}
+{% include 'core/unpaid_flow.html' %}<a href="{% url 'cheque_edit' cheque.pk %}" class="entry-link">اصلاح وضعیت چک</a> <a href="{% url 'blacklist' %}#blacklist-people" class="wizard-back">بازگشت به لیست سیاه</a></section>{% endblock %}

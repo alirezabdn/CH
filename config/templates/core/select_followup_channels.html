@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% load persian %}{% block title %}انتخاب روش پیگیری | راس‌چک{% endblock %}{% block content %}
+<div class="wizard-breadcrumb"><a href="{% url 'home' %}">خانه</a> / انتخاب روش پیگیری</div>
+<section class="party-card">
+<h1>انتخاب روش پیگیری {% if purpose == 'registration' %}ثبت چک{% else %}سررسید چک{% endif %}</h1>
+<p>چک شماره {{ cheque.serial|default:cheque.pk|fa }} · {{ cheque.issuer|default:cheque.counterparty }}</p>
+<div class="followup-notice"><strong>ارسال پیامک و تماس واقعی فعال نیست.</strong> انتخاب روش فقط چک را در فهرست‌های مربوط نشان می‌دهد؛ برای پیش‌نویس تأیید جداگانه لازم است.</div>
+<form method="post" class="due-actions">{% csrf_token %}
+<button class="due-yes" name="channels" value="sms">پیامکی</button>
+<button class="due-secondary" name="channels" value="call">تلفنی</button>
+<button class="due-secondary" name="channels" value="both">پیامکی و تلفنی</button>
+</form>
+<a class="wizard-back" href="{% url 'home' %}#due-reminders">بازگشت به خانه</a>
+</section>{% endblock %}

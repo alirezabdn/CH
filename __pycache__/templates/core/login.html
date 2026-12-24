@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% load static persian %}
+{% block title %}{% if stage == 'code' %}کد تأیید{% elif request.GET.mode == 'signup' %}ثبت‌نام{% else %}ورود{% endif %} | راس‌چک{% endblock %}
+{% block extra_head %}
+{% if stage == 'code' or request.GET.mode != 'signup' %}<link rel="stylesheet" href="{% static 'css/auth-login.css' %}?v=1">{% else %}<link rel="stylesheet" href="{% static 'css/auth-signup.css' %}?v=1">{% endif %}
+{% if stage == 'code' %}<link rel="stylesheet" href="{% static 'css/auth-otp.css' %}?v=1">{% endif %}
+<link rel="stylesheet" href="{% static 'css/auth-adapter.css' %}?v=1"><link rel="stylesheet" href="{% static 'css/auth-fit-viewport.css' %}?v=1"><script src="{% static 'js/auth-ui.js' %}?v=1" defer></script>
+{% endblock %}
+{% block body_class %}auth-redesign{% endblock %}
+{% block content %}
+{% if stage == 'code' %}{% include 'core/auth/otp.html' %}{% elif request.GET.mode == 'signup' %}{% include 'core/auth/signup.html' %}{% else %}{% include 'core/auth/signin.html' %}{% endif %}
+{% endblock %}

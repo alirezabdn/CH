@@ -1,0 +1,65 @@
+/* Personal blacklist only. Shared layout and mobile navigation come from the home UI. */
+.neo-blacklist .wizard-breadcrumb { margin:36px 4px 20px; color:var(--neo-muted); }
+.neo-blacklist .wizard-breadcrumb a { color:var(--neo-blue); font-weight:700; }
+.neo-blacklist .edit-intro { padding:29px 32px; border-radius:25px; }
+.neo-blacklist .black-eyebrow { display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:20px; background:var(--neo-bg); box-shadow:var(--neo-pressed); color:var(--neo-blue); font-size:11px; font-weight:800; }
+.neo-blacklist .black-eyebrow::before { content:''; width:7px; height:7px; background:#54c59b; border-radius:50%; }
+.neo-blacklist .edit-intro h1 { color:var(--neo-ink); font-size:clamp(21px,2.5vw,27px); margin:12px 0 5px; }
+.neo-blacklist .edit-intro p { color:var(--neo-muted); line-height:2; }
+.neo-blacklist .edit-intro .edit-intro-hint { display:inline-block; color:var(--neo-blue); margin-top:8px; font-size:11px; }
+.neo-blacklist :is(.black-cheques,.black-people) { margin-top:42px; scroll-margin-top:25px; }
+.neo-blacklist .black-title { margin:0 4px 16px; }
+.neo-blacklist .black-title h2 { color:var(--neo-ink); font-size:20px; }
+.neo-blacklist .black-title h2::before { content:''; display:inline-block; width:5px; height:20px; margin-left:10px; vertical-align:middle; border-radius:5px; background:#4289d8; }
+.neo-blacklist .black-title span { color:var(--neo-muted); background:var(--neo-bg); box-shadow:var(--neo-pressed); border-radius:20px; padding:5px 12px; }
+.neo-blacklist :is(.black-filters,.black-summary) { background:var(--neo-surface); border:1px solid rgba(255,255,255,.75); box-shadow:var(--neo-raised); }
+.neo-blacklist .black-filters { border-radius:21px; padding:20px; margin-bottom:20px; }
+.neo-blacklist .black-filter-form { gap:14px; }
+.neo-blacklist .black-search { flex:1 1 240px; min-width:0; }
+.neo-blacklist .black-search input { width:100%; min-width:0; min-height:44px; border:1px solid transparent; border-radius:13px; padding:10px 15px; color:var(--neo-ink); background:var(--neo-bg); box-shadow:var(--neo-pressed); font-size:12px; }
+.neo-blacklist .black-search input::placeholder { color:var(--neo-muted); opacity:1; }
+.neo-blacklist .black-filter-buttons { gap:9px; }
+.neo-blacklist .black-filter-buttons button { min-height:44px; padding:9px 16px; border:1px solid transparent; border-radius:13px; background:var(--neo-bg); color:var(--neo-ink); box-shadow:5px 5px 10px var(--neo-dark),-5px -5px 10px var(--neo-light); font:inherit; font-size:11px; font-weight:800; cursor:pointer; transition:box-shadow .2s,color .2s,background .2s; }
+.neo-blacklist .black-filter-buttons button:hover { color:var(--neo-blue); box-shadow:var(--neo-pressed); }
+.neo-blacklist .black-filter-buttons button.active { color:#fff; background:linear-gradient(135deg,#438ee3,#3276c9); border-color:transparent; box-shadow:inset 3px 3px 7px rgba(24,76,138,.28),inset -3px -3px 7px rgba(173,211,255,.22); }
+.neo-blacklist .black-filter-count { margin-top:18px; padding-top:13px; color:var(--neo-muted); border-color:var(--line); font-size:11px; }
+.neo-blacklist .black-filter-count b { border-radius:9px; background:#e6f7ef; color:#208e62; padding:1px 8px; margin:0 3px; }
+.neo-blacklist .table-shell { border-radius:20px; box-shadow:var(--neo-raised); }
+.neo-blacklist .table-scroll { overscroll-behavior-x:contain; }
+.neo-blacklist .cheque-table { font-size:11px; }
+.neo-blacklist .cheque-table th { padding:16px 13px; }
+.neo-blacklist .cheque-table td { padding:15px 13px; }
+.neo-blacklist .black-reasons { min-width:360px; }
+.neo-blacklist .table-note { color:var(--neo-muted); line-height:2; }
+.neo-blacklist .table-note { font-size:11px; margin:14px 4px 0; }
+.neo-blacklist .pagination { gap:12px; flex-wrap:wrap; color:var(--neo-muted); }
+.neo-blacklist .pagination a, .neo-blacklist .black-summary .entry-link { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:9px 15px; border:0; border-radius:12px; background:var(--neo-bg); color:var(--neo-blue); box-shadow:5px 5px 10px var(--neo-dark),-5px -5px 10px var(--neo-light); font-weight:800; text-decoration:none; transition:box-shadow .2s; }
+.neo-blacklist .pagination a:hover, .neo-blacklist .black-summary .entry-link:hover { box-shadow:var(--neo-pressed); }
+.neo-blacklist .black-summary { margin-top:19px; padding:17px 20px; border-radius:20px; }
+.neo-blacklist .black-summary .entry-link svg { width:17px; height:17px; }
+.neo-blacklist .black-notice, .neo-blacklist .followup-notice { border-radius:16px; padding:15px 18px; line-height:2.1; }
+.neo-blacklist .black-notice { background:#fff6f2; border:1px solid #f4ddd4; color:#814d42; }
+.neo-blacklist .followup-notice { margin-top:28px; }
+.neo-blacklist :is(.black-filter-buttons button,.black-summary a,.pagination a,.black-search input,.table-scroll):focus-visible { outline:3px solid #4388d5; outline-offset:3px; }
+html[data-theme=dark] .neo-blacklist :is(.black-filters,.black-summary) { border-color:rgba(182,205,230,.09); }
+html[data-theme=dark] .neo-blacklist .black-filter-count b { background:#1e4a3f; color:#a5e3c5; }
+html[data-theme=dark] .neo-blacklist .black-notice { background:#493438; border-color:#6b494c; color:#ffdacf; }
+html[data-theme=dark] .neo-blacklist .followup-notice { background:#463c29; border-color:#68583b; color:#f6dfb3; }
+@media(max-width:768px) {
+ .neo-blacklist .wizard-breadcrumb { margin:26px 3px 17px; }
+ .neo-blacklist .edit-intro { padding:24px; }
+ .neo-blacklist :is(.black-cheques,.black-people) { margin-top:34px; }
+ .neo-blacklist .black-filter-form { display:flex; }
+ .neo-blacklist .black-search { flex-basis:100%; }
+ .neo-blacklist .black-filter-buttons { margin:0; }
+}
+@media(max-width:480px) {
+ .neo-blacklist .edit-intro { padding:21px; border-radius:21px; }
+ .neo-blacklist .black-title h2 { font-size:17px; }
+ .neo-blacklist .black-title span { font-size:10px; }
+ .neo-blacklist .black-filters { padding:16px; }
+ .neo-blacklist .black-filter-buttons { width:100%; }
+ .neo-blacklist .black-filter-buttons button { flex:1 1 auto; padding:9px 10px; }
+ .neo-blacklist .black-summary { padding:15px; }
+}
+@media(prefers-reduced-motion:reduce) { .neo-blacklist :is(.black-filter-buttons button,.black-summary a,.pagination a) { transition:none; } }

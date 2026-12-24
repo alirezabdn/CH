@@ -1,0 +1,100 @@
+/* About page: scoped to .neo-about, using the home page's soft surfaces. */
+.neo-about .about-page { padding: 1px 0 0; }
+.neo-about .about-page-heading { text-align:center; padding: 50px 15px 31px; }
+.neo-about .about-kicker { display:inline-flex;align-items:center;gap:7px;padding:6px 15px;border-radius:30px;color:#367ec7;background:var(--neo-bg);box-shadow:var(--neo-pressed);font-size:11px;font-weight:700; }
+.neo-about .about-kicker span { width:7px;height:7px;background:#50c899;border-radius:50%; }
+.neo-about .about-page-heading h1 { margin:13px 0 3px;color:var(--neo-ink);font-size:clamp(26px,3vw,34px);line-height:1.6;font-weight:900; }
+.neo-about .about-page-heading h1 span { color:var(--neo-blue); }
+.neo-about .about-page-heading p { margin:0;color:var(--neo-muted);font-size:13px; }
+.neo-about .about-hero { display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center;padding:31px;border-radius:30px;background:var(--neo-surface);border:1px solid rgba(255,255,255,.75);box-shadow:12px 12px 28px var(--neo-dark),-12px -12px 28px var(--neo-light); }
+.neo-about .about-hero-content { padding:10px 20px 10px 0; }
+.neo-about .about-overline,.neo-about .about-card-tag { color:var(--neo-blue);font-size:11px;font-weight:700; }
+.neo-about .about-overline span { color:#58bd9a;margin-left:3px; }
+.neo-about .about-hero h2 { margin:15px 0 15px;color:var(--neo-ink);font-size:clamp(23px,2.6vw,33px);line-height:1.75;font-weight:900; }
+.neo-about .about-hero h2 span { color:var(--neo-blue); }
+.neo-about .about-hero-content > p { max-width:520px;color:var(--neo-muted);font-size:13px;line-height:2.35;margin:0; }
+.neo-about .about-hero-actions { display:flex;flex-wrap:wrap;gap:12px;margin-top:25px; }
+.neo-about .about-button { display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:9px 17px;border-radius:13px;font-size:12px;font-weight:800;transition:box-shadow .2s,transform .2s,color .2s; }
+.neo-about .about-button svg { width:15px;height:15px; }
+.neo-about .about-button-primary { color:#fff;background:linear-gradient(135deg,#438ee3,#3276c9);box-shadow:5px 5px 12px rgba(59,111,176,.25),-4px -4px 10px var(--neo-light); }
+.neo-about .about-button-primary:hover { box-shadow:inset 3px 3px 8px rgba(19,62,116,.35),inset -3px -3px 8px rgba(169,210,255,.3); }
+.neo-about .about-button-soft { color:var(--neo-blue);background:var(--neo-bg);box-shadow:5px 5px 10px var(--neo-dark),-5px -5px 10px var(--neo-light); }
+.neo-about .about-button-soft:hover { box-shadow:var(--neo-pressed); }
+.neo-about .about-hero-visual { position:relative;min-width:0; }
+.neo-about .about-hero-visual img { display:block;width:100%;height:295px;object-fit:cover;border-radius:23px;box-shadow:inset 3px 3px 7px var(--neo-dark); }
+.neo-about .about-visual-badge { position:absolute;bottom:15px;right:15px;display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(255,255,255,.7);border-radius:12px;background:rgba(255,255,255,.84);color:#3973ac;font-size:10px;font-weight:800;box-shadow:3px 3px 9px rgba(76,115,153,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px); }
+.neo-about .about-visual-badge svg { width:15px;height:15px;color:#36b584; }
+.neo-about .about-purpose { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:29px; }
+.neo-about .about-purpose-card,.neo-about .about-value-card,.neo-about .about-step,.neo-about .about-faq-list details { background:var(--neo-surface);border:1px solid rgba(255,255,255,.75);box-shadow:var(--neo-raised); }
+.neo-about .about-purpose-card { position:relative;border-radius:24px;padding:27px 28px 28px; }
+.neo-about .about-icon { width:48px;height:48px;display:grid;place-items:center;border-radius:16px;margin-bottom:17px;box-shadow:4px 4px 9px var(--neo-dark),-4px -4px 9px var(--neo-light); }
+.neo-about .about-icon svg { width:22px;height:22px;stroke-width:1.8; }
+.neo-about .about-icon-blue { color:#3b86d4;background:#eef6ff; }
+.neo-about .about-icon-violet { color:#8569d3;background:#f4f0ff; }
+.neo-about .about-icon-mint { color:#30a978;background:#eaf8f2; }
+.neo-about .about-icon-peach { color:#d68e59;background:#fff5ea; }
+.neo-about .about-purpose-card h2 { margin:3px 0 8px;color:var(--neo-ink);font-size:20px; }
+.neo-about .about-purpose-card p,.neo-about .about-value-card p,.neo-about .about-step p { color:var(--neo-muted);font-size:12px;line-height:2.2;margin:0; }
+.neo-about .about-check-list { list-style:none;display:grid;gap:8px;padding:0;margin:18px 0 0;color:var(--neo-ink);font-size:11px;font-weight:700; }
+.neo-about .about-check-list li { display:flex;align-items:center;gap:8px; }
+.neo-about .about-check-list li::before { content:'✓';display:grid;place-items:center;width:19px;height:19px;border-radius:50%;color:#2eaa78;background:#e7f8f0;font-size:12px;flex:none; }
+.neo-about .about-section,.neo-about .about-how,.neo-about .about-faq { margin-top:70px;scroll-margin-top:24px; }
+.neo-about .about-section-heading { text-align:center;margin:0 auto 27px; }
+.neo-about .about-section-heading > span { color:var(--neo-blue);font-weight:800;font-size:10px; }
+.neo-about .about-section-heading h2 { margin:2px 0;color:var(--neo-ink);font-size:23px; }
+.neo-about .about-section-heading p { color:var(--neo-muted);font-size:11px;margin:2px 0; }
+.neo-about .about-values-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px; }
+.neo-about .about-value-card { padding:24px 22px;min-width:0;border-radius:21px;transition:transform .2s,box-shadow .2s; }
+.neo-about .about-value-card:hover { transform:translateY(-3px);box-shadow:10px 10px 23px var(--neo-dark),-10px -10px 23px var(--neo-light); }
+.neo-about .about-value-card h3 { margin:2px 0 8px;color:var(--neo-ink);font-size:15px; }
+.neo-about .about-step-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px; }
+.neo-about .about-step { display:flex;gap:14px;align-items:flex-start;border-radius:21px;padding:22px; }
+.neo-about .about-step-number { display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:14px;background:var(--neo-bg);box-shadow:var(--neo-pressed);color:var(--neo-blue);font-size:13px;font-weight:900; }
+.neo-about .about-step h3 { margin:0 0 7px;color:var(--neo-ink);font-size:14px; }
+.neo-about .about-faq-list { display:grid;gap:12px;max-width:860px;margin:auto; }
+.neo-about .about-faq-list details { border-radius:16px;overflow:hidden; }
+.neo-about .about-faq-list summary { list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;cursor:pointer;color:var(--neo-ink);font-size:13px;font-weight:800; }
+.neo-about .about-faq-list summary::-webkit-details-marker { display:none; }
+.neo-about .about-faq-list summary span { position:relative;display:block;width:27px;height:27px;flex:none;border-radius:9px;background:var(--neo-bg);box-shadow:3px 3px 7px var(--neo-dark),-3px -3px 7px var(--neo-light); }
+.neo-about .about-faq-list summary span::before,.neo-about .about-faq-list summary span::after { content:'';position:absolute;top:13px;left:8px;width:11px;height:2px;border-radius:2px;background:var(--neo-blue); }
+.neo-about .about-faq-list summary span::after { transform:rotate(90deg); }
+.neo-about .about-faq-list details[open] summary span { box-shadow:var(--neo-pressed); }
+.neo-about .about-faq-list details[open] summary span::after { display:none; }
+.neo-about .about-faq-list details p { color:var(--neo-muted);font-size:12px;line-height:2.2;margin:0;padding:0 20px 20px; }
+.neo-about .about-faq-list summary:focus-visible { outline:3px solid #4388d5;outline-offset:-4px;border-radius:14px; }
+.neo-about .about-cta { display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:70px;padding:31px 34px;border-radius:25px;background:linear-gradient(115deg,rgba(228,241,255,.9),rgba(241,236,255,.75));border:1px solid rgba(255,255,255,.8);box-shadow:var(--neo-raised); }
+.neo-about .about-cta span { color:#467eb9;font-size:10px;font-weight:800; }
+.neo-about .about-cta h2 { color:#253f5f;margin:3px 0;font-size:20px; }
+.neo-about .about-cta p { margin:0;color:#70849a;font-size:11px; }
+html[data-theme=dark] .neo-about :is(.about-hero,.about-purpose-card,.about-value-card,.about-step,.about-faq-list details) { border-color:rgba(182,205,230,.09); }
+html[data-theme=dark] .neo-about .about-cta { background:linear-gradient(115deg,#213d5c,#343153);border-color:rgba(182,205,230,.09); }
+html[data-theme=dark] .neo-about .about-cta h2 { color:#e4eef9; }
+html[data-theme=dark] .neo-about .about-cta span,html[data-theme=dark] .neo-about .about-cta p { color:#b2c8dc; }
+@media (max-width:992px) { .neo-about .about-values-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .neo-about .about-hero { gap:22px; } }
+@media (max-width:768px) {
+ .neo-about .about-page-heading { padding:36px 12px 23px; }
+ .neo-about .about-hero { grid-template-columns:minmax(0,1fr);gap:22px;padding:22px; }
+ .neo-about .about-hero-content { padding:2px; }
+ .neo-about .about-hero-visual img { height:265px; }
+ .neo-about .about-purpose { gap:18px; }
+ .neo-about .about-purpose-card { padding:22px; }
+ .neo-about .about-section,.neo-about .about-how,.neo-about .about-faq { margin-top:52px; }
+ .neo-about .about-step-grid { grid-template-columns:1fr;gap:14px; }
+ .neo-about .about-cta { margin-top:52px; }
+}
+@media (max-width:480px) {
+ .neo-about .about-page-heading { padding:30px 8px 19px; }
+ .neo-about .about-page-heading p { font-size:11px; }
+ .neo-about .about-hero { padding:19px;border-radius:24px; }
+ .neo-about .about-hero h2 { font-size:24px; }
+ .neo-about .about-hero-content > p { font-size:12px; }
+ .neo-about .about-hero-visual img { height:220px; }
+ .neo-about .about-purpose { grid-template-columns:minmax(0,1fr);gap:15px; }
+ .neo-about .about-values-grid { gap:13px; }
+ .neo-about .about-value-card { padding:19px 15px; }
+ .neo-about .about-value-card p { font-size:11px; }
+ .neo-about .about-cta { align-items:flex-start;flex-direction:column;padding:24px; }
+ .neo-about .about-cta h2 { font-size:18px; }
+ .neo-about .about-faq-list summary { font-size:12px;padding:15px; }
+}
+html[data-theme=dark] .neo-about .about-kicker { color:var(--neo-blue); }
